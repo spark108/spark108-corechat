@@ -1,0 +1,57 @@
+buildscript {
+	repositories {
+		mavenCentral()
+		maven {
+			name 'forge'
+			url 'https://maven.minecraftforge.net'
+		}
+	}
+	dependencies {
+		classpath 'com.anatawa12.forge:ForgeGradle:1.2-1.1.1'
+	}
+}
+
+apply plugin: 'forge'
+
+repositories { mavenCentral() }
+
+dependencies {
+	implementation files('libs/Spark108-Core-1.2-dev.jar')
+	// Gradle 7.6.1 ships both libraries. Keep offline Forge workspaces usable.
+	testImplementation files("${gradle.gradleHomeDir}/lib/junit-4.13.2.jar",
+	                         "${gradle.gradleHomeDir}/lib/hamcrest-core-1.3.jar")
+}
+
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+group = 'ru.spark108'
+version = '1.0.0'
+archivesBaseName = project.name
+
+minecraft {
+	version = "1.7.10-10.13.4.1614-1.7.10"
+	runDir = "run"
+	replace '@VERSION@', project.version.toString()
+}
+
+jar {
+	manifest {
+		attributes 'FMLCorePlugin': 'ru.spark108.corechat.core.ChatPlugin',
+		           'FMLCorePluginContainsFMLMod': 'true'
+	}
+}
+
+// The tests use protocol classes and ASM, never native controller drivers.
+configurations.testRuntimeClasspath.exclude group: 'net.java.jinput', module: 'jinput-platform'
+test.inputs.file('examples/config.json')
+
+def devJar = tasks.register('devJar', Jar) {
+	archiveClassifier.set('dev')
+	from sourceSets.main.output
+	manifest.from jar.manifest
+}
+
+tasks.named('assemble') { dependsOn devJar }

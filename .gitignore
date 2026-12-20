@@ -1,0 +1,13 @@
+.env
+*.iml
+*.log
+/logs/
+.gradle
+/.settings
+/bin
+.classpath
+.project
+.idea/
+/run/
+/build/
+/eclipse/

@@ -1,0 +1,26 @@
+{
+  "channels": {
+    "trade": "Торговля",
+    "events": "События",
+    "admin": "Администрирование"
+  },
+  "autoDetectSender": true,
+  "logSenders": false,
+  "modBindings": {
+    "TradeMod": "trade",
+    "spark108core": "admin"
+  },
+  "packageBindings": {
+    "example.market.events": "events"
+  },
+  "classBindings": {
+    "example.market.events.NearbySale": "local"
+  },
+  "methodBindings": {
+    "example.market.events.NearbySale#announceToAll": "world",
+    "example.market.events.NearbySale#reportError": "system"
+  },
+  "ignoredPackages": [
+    "example.shared.chat"
+  ]
+}
